@@ -16,16 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const releaseLink = document.querySelector("[data-release-note]");
-  if (releaseLink) {
-    releaseLink.addEventListener("click", (event) => {
-      event.preventDefault();
-      const note = document.getElementById(releaseLink.getAttribute("aria-describedby"));
-      if (note) note.hidden = false;
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]:not([data-release-note])').forEach((anchor) => {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const target = document.querySelector(anchor.getAttribute("href"));
       if (!target) return;
